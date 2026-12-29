@@ -1,5 +1,5 @@
 // Alambiscope : lecture hors ligne. Le réseau d'abord, la copie locale en secours.
-const CACHE = 'alambiscope-20261229-3328700';
+const CACHE = 'alambiscope-20261229-3329919';
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'index.html', 'manifest.webmanifest', 'icons/favicon.svg'])).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 const POLICES = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
